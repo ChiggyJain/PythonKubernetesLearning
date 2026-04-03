@@ -1,0 +1,50 @@
+
+Install kubectl =>
+curl -LO "https://dl.k8s.io/release/$(curl -L -s https://dl.k8s.io/release/stable.txt)/bin/linux/amd64/kubectl"
+sudo install kubectl /usr/local/bin/kubectl
+kubectl version --client
+
+Install Minikube =>
+curl -LO https://storage.googleapis.com/minikube/releases/latest/minikube-linux-amd64
+sudo install minikube-linux-amd64 /usr/local/bin/minikube
+minikube version
+
+
+Commands =>
+minikube start --driver=docker (Only one node)
+minikube start --nodes=3 --driver=docker (MasterNode with Two Worker Node)
+minikube start
+minikube status
+kubectl run firstpod --image=coolgourav147/nginx-custom
+kubectl run PutHerePodName --image=PutHereImageName/URL
+kubectl get PutHereResourceType/KindType PutHereResourceName/TypeName
+kubectl describe PutHereResourceType/KindType PutHereResourceName/TypeName
+kubectl delete PutHereResourceType/KindType PutHereResourceName/TypeName
+kubectl delete PutHereResourceType/KindType --all
+kubectl label PutHereResourceType/KindType PutHereResourceName/TypeName anyNewKeyName=anyNewValue
+kubectl label --overwrite PutHereResourceType/KindType PutHereResourceName/TypeName existingKeyName=updatedAnyValue
+kubectl label PutHereResourceType/KindType PutHereResourceName/TypeName deleteAnyExistingKeyName-
+kubectl label PutHereResourceType/KindType --all anyNewKeyName=anyNewValue
+
+
+MiniKube Explaination =>
+Minikube creates a local Kubernetes cluster.
+
+KubeCtl Explaination =>
+kubectl is a command-line tool used to interact with and manage that cluster.
+
+Kubernetes Cluster =>
+Matser Node: Contoller Manager, API Server, Scheduler, Etcd (DB), 
+Worker Node: Kubelet (API command) talk with API Server, Kube-Proxy talk with API Server
+
+Node =>
+Runtime Engine =>
+Pod =>
+ReplicaSet =>
+Service =>
+Deployment =>
+
+
+
+
+
