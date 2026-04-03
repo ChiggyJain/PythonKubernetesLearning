@@ -55,7 +55,8 @@ kubectl exec PutHerePodName -- env
 kubectl exec PutHerePodName -c PutHereContainer -- env
 kubectl exec -it PutHerePodName -c PutHereContainer -- /bin/bash
 kubectl expose pod PutHerePodName --port=8000 --target-port=80
-kubectl expose pod PutHerePodName --type=NodePort --port=8000 --target-port=80 --name=myfirstservice1
-
-
+kubectl expose pod PutHerePodName --port=8000 --target-port=80 --name=PutHereServiceName
+kubectl expose pod PutHerePodName --type=NodePort --port=8000 --target-port=80 --name=PutHereServiceName
+kubectl explain PutHereResourceType/KindType --recursive | less
+kubectl delete rc --cascade=orphan PutHereReplicationControllerName
 

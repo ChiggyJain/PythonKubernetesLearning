@@ -1,0 +1,38 @@
+# any version-number
+apiVersion: v1
+# kind-type
+kind: ReplicationController
+metadata:
+  # replica-controller name
+  name: firstreplicationcontroller
+  # replica-controller labels
+  labels:
+    # replica-controller any single/multiple label (key with value)
+    appname: voatingapp
+spec:
+  # total pods required
+  replicas: 2
+  # selectors:
+    # app: myapp
+    # type: frontend
+  # pod specification details
+  template:
+    metadata:
+      # pod name
+      name: myfirstpod
+      # pod labels
+      labels:
+        # pod any single/multiple label (key with value)
+        app: myapp
+        # type: frontend
+    spec:
+      # container details inside pod
+      # single/multiple container inside pod
+      containers:
+        # first container name details
+        - name: firstcontainer
+          # container image
+          image: coolgourav147/nginx-custom
+          
+  
+    
