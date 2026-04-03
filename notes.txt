@@ -10,23 +10,6 @@ sudo install minikube-linux-amd64 /usr/local/bin/minikube
 minikube version
 
 
-Commands =>
-minikube start --driver=docker (Only one node)
-minikube start --nodes=3 --driver=docker (MasterNode with Two Worker Node)
-minikube start
-minikube status
-kubectl run firstpod --image=coolgourav147/nginx-custom
-kubectl run PutHerePodName --image=PutHereImageName/URL
-kubectl get PutHereResourceType/KindType PutHereResourceName/TypeName
-kubectl describe PutHereResourceType/KindType PutHereResourceName/TypeName
-kubectl delete PutHereResourceType/KindType PutHereResourceName/TypeName
-kubectl delete PutHereResourceType/KindType --all
-kubectl label PutHereResourceType/KindType PutHereResourceName/TypeName anyNewKeyName=anyNewValue
-kubectl label --overwrite PutHereResourceType/KindType PutHereResourceName/TypeName existingKeyName=updatedAnyValue
-kubectl label PutHereResourceType/KindType PutHereResourceName/TypeName deleteAnyExistingKeyName-
-kubectl label PutHereResourceType/KindType --all anyNewKeyName=anyNewValue
-
-
 MiniKube Explaination =>
 Minikube creates a local Kubernetes cluster.
 
@@ -40,11 +23,39 @@ Worker Node: Kubelet (API command) talk with API Server, Kube-Proxy talk with AP
 Node =>
 Runtime Engine =>
 Pod =>
+IP Address is shared between containers of respective pod only.
 ReplicaSet =>
 Service =>
 Deployment =>
 
 
+
+Commands =>
+minikube start --driver=docker (Only one node)
+minikube start --nodes=3 --driver=docker (MasterNode with Two Worker Node)
+minikube start
+minikube status
+minikube ssh -n PutHereWorkerNodeName
+kubectl run firstpod --image=coolgourav147/nginx-custom
+kubectl run PutHerePodName --image=PutHereImageName/URL
+kubectl get PutHereResourceType/KindType PutHereResourceName/TypeName
+kubectl describe PutHereResourceType/KindType PutHereResourceName/TypeName
+kubectl delete PutHereResourceType/KindType PutHereResourceName/TypeName
+kubectl delete PutHereResourceType/KindType --all
+kubectl label PutHereResourceType/KindType PutHereResourceName/TypeName anyNewKeyName=anyNewValue
+kubectl label --overwrite PutHereResourceType/KindType PutHereResourceName/TypeName existingKeyName=updatedAnyValue
+kubectl label PutHereResourceType/KindType PutHereResourceName/TypeName deleteAnyExistingKeyName-
+kubectl label PutHereResourceType/KindType --all anyNewKeyName=anyNewValue
+kubectl run PutHerePodName --image=PutHereImageName/URL
+kubectl create -f PutHereYamlFileName
+kubectl apply -f PutHereYamlFileName
+kubectl explain PutHereResourceType/KindType --recursive | less
+kubectl edit pod PutHerePodName
+kubectl exec PutHerePodName -- env
+kubectl exec PutHerePodName -c PutHereContainer -- env
+kubectl exec -it PutHerePodName -c PutHereContainer -- /bin/bash
+kubectl expose pod PutHerePodName --port=8000 --target-port=80
+kubectl expose pod PutHerePodName --type=NodePort --port=8000 --target-port=80 --name=myfirstservice1
 
 
 

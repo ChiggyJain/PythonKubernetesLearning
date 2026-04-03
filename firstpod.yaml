@@ -1,0 +1,76 @@
+# any version-number
+apiVersion: v1
+# kind-type
+kind: Pod
+metadata:
+  # pod name
+  name: myfirstpod
+  # pod labels
+  labels:
+    # pod any single/multiple label (key with value)
+    label1: Value1
+spec:
+
+  # container details inside pod
+  # single/multiple container inside pod
+  containers:
+
+    # first container name details
+    - name: firstcontainer
+      # container image
+      image: coolgourav147/nginx-custom
+      # container environment variables
+      env:
+        - name: MyName
+          value: Chirag
+        - name: City
+          value: Bhiwandi
+      # this command/argument will be run inside the container of respective pod
+      args: ["sleep", "3600"]
+
+    # second container name details
+    - name: secondcontainer
+      # container image
+      image: coolgourav147/nginx-custom
+      # container environment variables
+      env:
+        - name: MyName
+          value: Chirag
+        - name: City
+          value: Bhiwandi
+      # this command/argument will be run inside the container of respective pod
+      # args: ["sleep", "3600"]
+
+  # init container details inside pod
+  # single/multiple init container inside pod
+  # this type of all init container task must be completed first in pod
+  # then normal container execution task start
+  initContainers:
+
+    # init first container name details
+    - name: initfirstcontainer
+      # container image
+      image: coolgourav147/nginx-custom
+      # container environment variables
+      env:
+        - name: MyName
+          value: Chirag
+        - name: City
+          value: Bhiwandi
+      # this command/argument will be run inside the container of respective pod
+      args: ["sleep", "20"]
+
+    # init second container name details
+    - name: initsecondcontainer
+      # container image
+      image: coolgourav147/nginx-custom
+      # container environment variables
+      env:
+        - name: MyName
+          value: Chirag
+        - name: City
+          value: Bhiwandi
+      # this command/argument will be run inside the container of respective pod
+      args: ["sleep", "20"]
+
+ 

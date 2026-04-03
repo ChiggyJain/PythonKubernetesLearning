@@ -1,0 +1,28 @@
+# any version-number
+apiVersion: v1
+# kind-type
+kind: Service
+metadata:
+  # service name
+  name: myfirstservice
+  # service labels
+  labels:
+    # service any single/multiple label (key with value)
+    label1: Value1
+spec:
+  # right now type is NodePort (Worker-Level)
+  type: NodePort
+  ports:
+    # worker-node-port -> service-port -> pod-port
+    # worker-node-port
+    - nodePort: 32000
+      # service-port
+      port: 9000
+      # pod-port
+      targetPort: 80
+  selector:
+    # all pod selecting based on given pod-label
+    type: app
+
+  
+    

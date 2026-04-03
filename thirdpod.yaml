@@ -1,0 +1,31 @@
+# any version-number
+apiVersion: v1
+# kind-type
+kind: Pod
+metadata:
+  # pod name
+  name: mythirdpod
+  # pod labels
+  labels:
+    # pod any single/multiple label (key with value)
+    label1: Value1
+    type: app
+spec:
+
+  # container details inside pod
+  # single/multiple container inside pod
+  containers:
+
+    # first container name details
+    - name: firstcontainer
+      # container image
+      image: coolgourav147/nginx-custom:v2
+      # container environment variables
+      env:
+        - name: MyName
+          value: Chirag
+        - name: City
+          value: Bhiwandi
+      
+
+    
