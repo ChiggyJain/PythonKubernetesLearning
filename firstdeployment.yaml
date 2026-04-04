@@ -1,0 +1,61 @@
+
+# any version-number
+apiVersion: apps/v1
+# kind-type
+kind: Deployment
+metadata:
+  # deployment name
+  name: firstdeploy
+  # replica-set labels
+  labels:
+    # deployment any single/multiple label (key with value)
+    name: firstdeploy
+spec:
+
+  # total pods required
+  replicas: 10
+
+  minReadySeconds: 5
+
+  # deployment strategy concept
+  strategy:
+    type: RollingUpdate
+    rollingUpdate:
+      # Extra pods allowed above desired count
+      maxSurge: 2
+      # how many pods to remove at at time for adding new pod
+      # Pods allowed to be down during update
+      maxUnavailable: 0
+
+
+  # selector
+  selector:
+    
+    # equality based match concepts
+    matchLabels:
+      app: myapp
+
+  # pod specification details
+  # if pod specificaton details is changed then rollout trigger
+  template:
+    metadata:
+      # pod name
+      name: pod
+      # pod labels
+      labels:
+        # pod any single/multiple label (key with value)
+        app: myapp
+    spec:
+      # container details inside pod
+      # single/multiple container inside pod
+      containers:
+        # first container name details
+        - name: firstcontainer
+          # container image
+          # application code version is now v1
+          # image: coolgourav147/nginx-custom:v1
+          # application code version is now v2
+          image: coolgourav147/nginx-custom:v2
+          
+  
+    

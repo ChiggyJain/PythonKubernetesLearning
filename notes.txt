@@ -33,10 +33,16 @@ ReplicaSet =>
 It is the modification version of ReplicaController only.
 Service =>
 Deployment =>
+Service
+Replicaset
+Recreate strategy (Removes all pods instantly at a time)
+Rolling Update Strategy (Default means remove pod one by one at a time)
+Rollout means updating new version code
+Rollback means reverting old version code
 
 
 
-Commands =>
+Kubernetes Commands =>
 minikube start --driver=docker (Only one node)
 minikube start --nodes=3 --driver=docker (MasterNode with Two Worker Node)
 minikube start
@@ -65,7 +71,7 @@ kubectl expose pod PutHerePodName --port=8000 --target-port=80 --name=PutHereSer
 kubectl expose pod PutHerePodName --type=NodePort --port=8000 --target-port=80 --name=PutHereServiceName
 kubectl explain PutHereResourceType/KindType --recursive | less
 kubectl delete rc --cascade=orphan PutHereReplicationControllerName
-
+kubectl rollout status deployment PutHereDeploymentName
 
 
 
