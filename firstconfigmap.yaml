@@ -1,0 +1,9 @@
+# any version-number
+apiVersion: v1
+# kind-type
+kind: ConfigMap
+metadata:
+  # config-map name
+  name: cm1
+data:
+  key1: value1
