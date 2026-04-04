@@ -1,0 +1,41 @@
+# any version-number
+apiVersion: v1
+# kind-type
+kind: Pod
+
+metadata:
+  # pod name
+  name: testnswebserver5
+  # pod labels
+  labels:
+    # pod any single/multiple label (key with value)
+    app: myapp
+  # pod namespace
+  namespace: myns
+
+spec:
+
+  # container details inside pod
+  # single/multiple container inside pod
+  containers:
+
+    # first container name details
+    - name: firstcontainer
+      # container image
+      image: coolgourav147/nginx-custom
+      imagePullPolicy: Never
+
+      # container resources like ram, cpu etc
+      resources:
+        # requesting details
+        requests:
+          # ram memory allocation
+          memory: 250Mi
+          # cpu allocation
+          cpu: 0.1
+        # limiting details
+        limits:
+          memory: 500Mi
+          cpu: 0.5
+      
+      

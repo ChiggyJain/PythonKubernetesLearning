@@ -1,0 +1,24 @@
+# any version-number
+apiVersion: v1
+# kind-type
+kind: ResourceQuota
+
+metadata:
+  # quota name
+  name: myquota
+  namespace: myns
+  
+
+spec:
+  hard:
+    
+    # object based quotas like pods, services, volumes etc
+    # pods: 2
+
+    # limit based quotas like pods, services, volumes etc
+    requests.cpu: 500m
+    requests.memory: 500Mi
+    limits.cpu: 1
+    limits.memory: 1Gi
+
+    
