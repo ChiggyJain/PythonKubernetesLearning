@@ -72,8 +72,9 @@ kubectl expose pod PutHerePodName --type=NodePort --port=8000 --target-port=80 -
 kubectl explain PutHereResourceType/KindType --recursive | less
 kubectl delete rc --cascade=orphan PutHereReplicationControllerName
 kubectl rollout status deployment PutHereDeploymentName
-
-
+kubectl rollout history deployment PutHereDeploymentName
+kubectl rollout undo deployment PutHereDeploymentName
+kubectl rollout undo deployment PutHereDeploymentName --to-revision=PutHereRevisionNumber
 
 
 

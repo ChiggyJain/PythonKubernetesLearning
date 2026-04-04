@@ -3,6 +3,7 @@
 apiVersion: apps/v1
 # kind-type
 kind: Deployment
+
 metadata:
   # deployment name
   name: firstdeploy
@@ -10,25 +11,40 @@ metadata:
   labels:
     # deployment any single/multiple label (key with value)
     name: firstdeploy
+  annotations:
+    kubernetes.io/change-cause: "My Custom Message"
+
 spec:
 
   # total pods required
-  replicas: 10
+  replicas: 5
 
-  minReadySeconds: 5
+  # minReadySeconds specifies the minimum time a pod must remain 
+  # in the Ready state before it is considered available, 
+  # ensuring stability before serving traffic or proceeding with rollout
+  # minReadySeconds: 1
 
   # deployment strategy concept
+  # default strategy-type is RollingUpdate
+  # minReadySeconds=0 default
+  # default: 25% maxUnavailable and 25% maxSurge
+
   strategy:
-    type: RollingUpdate
-    rollingUpdate:
+
+    # RollingUpdate strategy type config setup
+    # type: RollingUpdate
+    # rollingUpdate:
       # Extra pods allowed above desired count
-      maxSurge: 2
+      # maxSurge: 2
       # how many pods to remove at at time for adding new pod
       # Pods allowed to be down during update
-      maxUnavailable: 0
+      # maxUnavailable: 0
+
+    # Recreate strategy type config setup
+    type: Recreate
 
 
-  # selector
+  # pod selector
   selector:
     
     # equality based match concepts
@@ -52,10 +68,10 @@ spec:
         # first container name details
         - name: firstcontainer
           # container image
-          # application code version is now v1
           # image: coolgourav147/nginx-custom:v1
-          # application code version is now v2
-          image: coolgourav147/nginx-custom:v2
+          # image: coolgourav147/nginx-custom:v2
+          image: coolgourav147/nginx-custom
+          # image: nginx
           
   
     
