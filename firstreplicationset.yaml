@@ -1,0 +1,54 @@
+# any version-number
+apiVersion: apps/v1
+# kind-type
+kind: ReplicaSet
+metadata:
+  # replica-set name
+  name: firstrs
+  # replica-set labels
+  labels:
+    # replica-set any single/multiple label (key with value)
+    name: firstrs
+spec:
+
+  # total pods required
+  replicas: 3
+  selector:
+    
+    # straight/equality based match concepts
+    # matchLabels:
+      # app: myapp1
+
+    # expression based IN and NOT IN match concepts
+    matchExpressions:
+      - key: app
+        operator: In
+        values:
+          - myapp1
+          - myapp2
+      - key: type
+        operator: NotIn
+        values:
+          - backend
+
+
+  # pod specification details
+  template:
+    metadata:
+      # pod name
+      name: pod
+      # pod labels
+      labels:
+        # pod any single/multiple label (key with value)
+        app: myapp1
+    spec:
+      # container details inside pod
+      # single/multiple container inside pod
+      containers:
+        # first container name details
+        - name: firstcontainer
+          # container image
+          image: coolgourav147/nginx-custom
+          
+  
+    

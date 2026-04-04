@@ -16,15 +16,21 @@ Minikube creates a local Kubernetes cluster.
 KubeCtl Explaination =>
 kubectl is a command-line tool used to interact with and manage that cluster.
 
-Kubernetes Cluster =>
-Matser Node: Contoller Manager, API Server, Scheduler, Etcd (DB), 
-Worker Node: Kubelet (API command) talk with API Server, Kube-Proxy talk with API Server
-
-Node =>
+Kubernetes Overview =>
+Matser Node =>
+It is the part of cluster
+Contoller Manager, API Server, Scheduler, Etcd (DB), 
+Worker Node =>
+It is the part of cluster
+Kubelet (API command) talk with API Server, Kube-Proxy talk with API Server
 Runtime Engine =>
+Docker, Rocket etc
 Pod =>
 IP Address is shared between containers of respective pod only.
+ReplicaController =>
+Its helps to create (n+, n-) pods automatically based on configuration
 ReplicaSet =>
+It is the modification version of ReplicaController only.
 Service =>
 Deployment =>
 
@@ -59,4 +65,18 @@ kubectl expose pod PutHerePodName --port=8000 --target-port=80 --name=PutHereSer
 kubectl expose pod PutHerePodName --type=NodePort --port=8000 --target-port=80 --name=PutHereServiceName
 kubectl explain PutHereResourceType/KindType --recursive | less
 kubectl delete rc --cascade=orphan PutHereReplicationControllerName
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 

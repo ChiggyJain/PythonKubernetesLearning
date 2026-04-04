@@ -12,9 +12,12 @@ metadata:
 spec:
   # total pods required
   replicas: 2
+
+  # allowed only equality based selectors only
   # selectors:
     # app: myapp
     # type: frontend
+
   # pod specification details
   template:
     metadata:
