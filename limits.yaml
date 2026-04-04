@@ -1,0 +1,21 @@
+# any version-number
+apiVersion: v1
+# kind-type
+kind: LimitRange
+
+metadata:
+  # limit-range name
+  name: testlimit
+  # limit-range namespace
+  namespace: myns
+
+spec:
+
+  limits:
+    - default:
+        cpu: 200m
+        memory: 500Mi
+      defaultRequest:
+        cpu: 100m
+        memory: 150Mi
+      type: Container

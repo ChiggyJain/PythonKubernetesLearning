@@ -13,10 +13,10 @@ spec:
   hard:
     
     # object based quotas like pods, services, volumes etc
-    # pods: 2
+    pods: 10
 
-    # limit based quotas like pods, services, volumes etc
-    requests.cpu: 500m
+    # compute based quotas
+    requests.cpu: 0.5
     requests.memory: 500Mi
     limits.cpu: 1
     limits.memory: 1Gi

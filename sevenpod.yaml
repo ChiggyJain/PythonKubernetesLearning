@@ -5,7 +5,7 @@ kind: Pod
 
 metadata:
   # pod name
-  name: testnswebserver5
+  name: testnswebserver
   # pod labels
   labels:
     # pod any single/multiple label (key with value)
@@ -26,16 +26,16 @@ spec:
       imagePullPolicy: Never
 
       # container resources like ram, cpu etc
-      resources:
+      # resources:
         # requesting details
-        requests:
+        # requests:
           # ram memory allocation
-          memory: 250Mi
+          # memory: 250Mi
           # cpu allocation
-          cpu: 0.1
+          # cpu: 0.1
         # limiting details
-        limits:
-          memory: 500Mi
-          cpu: 0.5
+        # limits:
+          #memory: 500Mi
+          #cpu: 0.5
       
       
