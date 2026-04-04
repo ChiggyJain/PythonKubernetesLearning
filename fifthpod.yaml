@@ -1,0 +1,35 @@
+# any version-number
+apiVersion: v1
+# kind-type
+kind: Pod
+metadata:
+  # pod name
+  name: myfirstpod
+  # pod labels
+  labels:
+    # pod any single/multiple label (key with value)
+    app: myapp1
+    type: frontend
+spec:
+
+  # container details inside pod
+  # single/multiple container inside pod
+  containers:
+
+    # first container name details
+    - name: firstcontainer
+      # container image
+      image: coolgourav147/nginx-custom
+      # container resources like ram, cpu etc
+      resources:
+        # requesting details
+        requests:
+          # ram memory allocation
+          memory: 1Mi
+          # cpu allocation
+          cpu: 100m
+        # limiting details
+        limits:
+          memory: 200Mi
+          cpu: 300m
+      
