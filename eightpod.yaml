@@ -1,0 +1,47 @@
+# any version-number
+apiVersion: v1
+# kind-type
+kind: Pod
+
+metadata:
+  # pod name
+  name: firstpod
+  # pod labels
+  labels:
+    # pod any single/multiple label (key with value)
+    app: myapp
+  # pod namespace
+  # namespace: myns
+
+spec:
+
+  # container details inside pod
+  # single/multiple container inside pod
+  containers:
+
+    # first container name details
+    - name: firstcontainer
+      # container image
+      image: coolgourav147/nginx-custom
+      imagePullPolicy: Never
+
+      # one by one key/variable is injecting inside pod env
+      env:
+        
+        # this [variable1_from_cm_file] variable will be available inside pod env
+        - name: variable1_from_cm_file
+          valueFrom:
+            configMapKeyRef:
+              # cm file name
+              name: envcm
+              # given cm file name extracting respective key-name
+              key: variable1
+
+      # all cm-variable is injecting inside pod env
+      envFrom:
+        - configMapRef:
+            # given cm file name only and as it key-value is trying to inject inside pod
+            name: envcm
+
+
+
