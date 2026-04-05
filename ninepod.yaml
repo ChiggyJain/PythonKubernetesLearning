@@ -45,7 +45,7 @@ spec:
               key: variable2
 
 
-      # file is injecting inside pod env
+      # all key-value of secret  file is injecting inside pod env
       envFrom:
         - secretRef:
             # all key-value of given secret file is injecting into pods enviroment

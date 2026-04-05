@@ -45,6 +45,13 @@ Secrets =>
 Three types of secrets: generic, tls, docker-registry
 Data max limit is 1MB
 Data convert into base64 encoding
+Taint =>
+Applying taint on specific worker-node
+Toleration =>
+Applicable for pod. Means pod saying that am capable for taint for toleration based on config setup
+Volumes =>
+Scheduling =>
+
 
 
 
@@ -92,6 +99,7 @@ kubectl create secret generic PutHereSecretName --from-literal=PutHereKeyName=Pu
 kubectl create secret generic PutHereSecretName --from-file=PutHereNormalFileName
 kubectl create secret generic PutHereSecretName --from-env-file=PutHereEnvFileName
 
+kubectl taint node minikube-m03 mysize=large:NoSchedule
 
 
 
