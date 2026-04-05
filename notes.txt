@@ -33,12 +33,18 @@ ReplicaSet =>
 It is the modification version of ReplicaController only.
 Service =>
 Deployment =>
-Service
-Replicaset
+Can include any things like Service, Replicaset, Namespace, Pods etc
 Recreate strategy (Removes all pods instantly at a time)
 Rolling Update Strategy (Default means remove pod one by one at a time)
 Rollout means updating new version code
 Rollback means reverting old version code
+Namespace =>
+ResourceQuota =>
+ConfigMap =>
+Secrets =>
+Three types of secrets: generic, tls, docker-registry
+Data max limit is 1MB
+Data convert into base64 encoding
 
 
 
@@ -76,6 +82,15 @@ kubectl rollout history deployment PutHereDeploymentName
 kubectl rollout undo deployment PutHereDeploymentName
 kubectl rollout undo deployment PutHereDeploymentName --to-revision=PutHereRevisionNumber
 
+kubectl create cm PutHereConfigMapName --from-literal=PutHereKeyName=PutHereKeyValue
+kubectl create cm PutHereConfigMapName --from-literal=PutHereKeyName=PutHereKeyValue -o yaml > dumpedIntoConfigMapFilePathFileName
+kubectl create cm PutHereConfigMapName --from-file=PutHereNormalFileName
+kubectl create cm PutHereConfigMapName --from-env-file=PutHereEnvFileName
+
+kubectl create secret generic PutHereSecretName --from-literal=PutHereKeyName=PutHereKeyValue
+kubectl create secret generic PutHereSecretName --from-literal=PutHereKeyName=PutHereKeyValue -o yaml > dumpedIntoSecretFilePathFileName
+kubectl create secret generic PutHereSecretName --from-file=PutHereNormalFileName
+kubectl create secret generic PutHereSecretName --from-env-file=PutHereEnvFileName
 
 
 

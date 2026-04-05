@@ -1,0 +1,58 @@
+# any version-number
+apiVersion: v1
+# kind-type
+kind: Pod
+
+metadata:
+  # pod name
+  name: firstpod
+  # pod labels
+  labels:
+    # pod any single/multiple label (key with value)
+    app: myapp
+
+spec:
+
+  # container details inside pod
+  # single/multiple container inside pod
+  containers:
+
+    # first container name details
+    - name: firstcontainer
+      # container image
+      image: coolgourav147/nginx-custom
+      imagePullPolicy: Never
+
+      # one by one key/variable is injecting inside pod env
+      env:
+        
+        # this [variable1_from_cm_file] variable will be available inside pod env
+        - name: variable1_from_secret_file
+          valueFrom:
+            secretKeyRef:
+              # secret file name
+              name: fromenvfile
+              # given secret file name extracting respective key-name
+              key: variable1
+        
+        # this [variable1_from_cm_file] variable will be available inside pod env
+        - name: variable2_from_secret_file
+          valueFrom:
+            secretKeyRef:
+              # secret file name
+              name: fromenvfile
+              # given secret file name extracting respective key-name
+              key: variable2
+
+
+      # file is injecting inside pod env
+      envFrom:
+        - secretRef:
+            # all key-value of given secret file is injecting into pods enviroment
+            name: mysec
+
+
+      
+
+
+
