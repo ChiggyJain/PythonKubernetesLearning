@@ -1,13 +1,38 @@
 apiVersion: v1
 kind: Pod
 metadata:
-  name: pod4
+  name: pod15
 spec:
   containers:
     - name: firstcontainer
       image: coolgourav147/nginx-custom
       imagePullPolicy: Never
-  nodeSelector:
-    size: "small"
+  
+  # nodeSelector:
+    # size: "small"
+
+  affinity:
+    nodeAffinity:
+
+      # soft scheduling node selectors concept
+      preferredDuringSchedulingIgnoredDuringExecution:
+        - preference:
+            matchExpressions:
+              - key: size
+                operator: In
+                values:
+                  # - small
+                  - extralarge
+          weight: 1
+      
+      # hard scheduling node selectors concept
+      requiredDuringSchedulingIgnoredDuringExecution:
+        nodeSelectorTerms:
+          - matchExpressions:
+              - key: size
+                operator: In
+                values:
+                  # - small
+                  - extralarge
 
   
