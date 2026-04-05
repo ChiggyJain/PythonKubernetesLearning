@@ -52,6 +52,11 @@ Applicable for pod. Means pod saying that am capable for taint for toleration ba
 Volumes =>
 Scheduling =>
 
+Tolerations:                 
+mysize=large:NoExecute for 60s
+node.kubernetes.io/not-ready:NoExecute op=Exists for 300s
+node.kubernetes.io/unreachable:NoExecute op=Exists for 300s
+
 
 
 
@@ -88,19 +93,16 @@ kubectl rollout status deployment PutHereDeploymentName
 kubectl rollout history deployment PutHereDeploymentName
 kubectl rollout undo deployment PutHereDeploymentName
 kubectl rollout undo deployment PutHereDeploymentName --to-revision=PutHereRevisionNumber
-
 kubectl create cm PutHereConfigMapName --from-literal=PutHereKeyName=PutHereKeyValue
 kubectl create cm PutHereConfigMapName --from-literal=PutHereKeyName=PutHereKeyValue -o yaml > dumpedIntoConfigMapFilePathFileName
 kubectl create cm PutHereConfigMapName --from-file=PutHereNormalFileName
 kubectl create cm PutHereConfigMapName --from-env-file=PutHereEnvFileName
-
 kubectl create secret generic PutHereSecretName --from-literal=PutHereKeyName=PutHereKeyValue
 kubectl create secret generic PutHereSecretName --from-literal=PutHereKeyName=PutHereKeyValue -o yaml > dumpedIntoSecretFilePathFileName
 kubectl create secret generic PutHereSecretName --from-file=PutHereNormalFileName
 kubectl create secret generic PutHereSecretName --from-env-file=PutHereEnvFileName
-
-kubectl taint node minikube-m03 mysize=large:NoSchedule
-
+kubectl taint node PutHereWorkerName PutHereKeyName=PutHereKeyValue:NoSchedule
+kubectl taint node PutHereWorkerName PutHereKeyName=PutHereKeyValue:NoExecute
 
 
 

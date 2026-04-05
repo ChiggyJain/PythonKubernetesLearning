@@ -8,7 +8,8 @@ spec:
       image: coolgourav147/nginx-custom
       imagePullPolicy: Never
   tolerations:
-    - effect: "NoSchedule"
+    - effect: "NoExecute"
       key: "mysize"
       operator: "Equal"
       value: "large"
+      tolerationSeconds: 60
