@@ -1,0 +1,13 @@
+apiVersion: v1
+kind: Pod
+metadata:
+  name: pod4
+spec:
+  containers:
+    - name: firstcontainer
+      image: coolgourav147/nginx-custom
+      imagePullPolicy: Never
+  nodeSelector:
+    size: "small"
+
+  
