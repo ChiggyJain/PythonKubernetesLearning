@@ -52,6 +52,10 @@ Applicable for pod. Means pod saying that am capable for taint for toleration ba
 Volumes =>
 Scheduling =>
 
+Aws EKS =>
+In aws, master node is totally handled by aws only.
+In aws, worker node will be handled by company users.
+
 Tolerations:                 
 mysize=large:NoExecute for 60s
 node.kubernetes.io/not-ready:NoExecute op=Exists for 300s
